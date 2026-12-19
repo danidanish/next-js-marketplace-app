@@ -9,18 +9,27 @@ import {
 } from "@/app/lib/data";
 
 export default async function Page() {
-  const [revenue, latestInvoices, cardData] = await Promise.all([
-    fetchRevenue(),
-    fetchLatestInvoices(),
-    fetchCardData(),
-  ]);
+  //   const [revenue, latestInvoices, cardData] = await Promise.all([
+  //     fetchRevenue(),
+  //     fetchLatestInvoices(),
+  //     fetchCardData(),
+  //   ]);
 
+  //   const {
+  //     totalPaidInvoices,
+  //     totalPendingInvoices,
+  //     numberOfCustomers,
+  //     numberOfInvoices,
+  //   } = cardData;
+
+  const revenue = await fetchRevenue();
+  const latestInvoices = await fetchLatestInvoices();
   const {
     totalPaidInvoices,
     totalPendingInvoices,
-    numberOfCustomers,
     numberOfInvoices,
-  } = cardData;
+    numberOfCustomers,
+  } = await fetchCardData();
 
   return (
     <main>
